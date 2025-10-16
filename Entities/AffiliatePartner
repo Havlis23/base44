@@ -1,0 +1,63 @@
+{
+  "name": "AffiliatePartner",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID uživatele, který je partnerem"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email uživatele pro snazší identifikaci"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Stav schválení partnera"
+    },
+    "referral_code": {
+      "type": "string",
+      "description": "Unikátní referenční kód partnera"
+    },
+    "bank_account_info": {
+      "type": "string",
+      "description": "Informace o bankovním účtu pro výplaty (nepovinné)"
+    }
+  },
+  "required": [
+    "user_id",
+    "user_email",
+    "referral_code"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by": "{{user.email}}"
+        }
+      ]
+    }
+  }
+}

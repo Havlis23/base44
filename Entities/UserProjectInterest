@@ -1,0 +1,26 @@
+{
+  "name": "UserProjectInterest",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID uživatele, který projevil zájem"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "ID projektu, o který uživatel projevil zájem"
+    }
+  },
+  "required": [
+    "user_id",
+    "project_id"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

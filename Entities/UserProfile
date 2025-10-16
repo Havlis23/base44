@@ -1,0 +1,63 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID uživatele z vestavěné User entity"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email uživatele z vestavěné User entity"
+    },
+    "jmeno": {
+      "type": "string",
+      "description": "Celé jméno uživatele"
+    },
+    "role_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Developer",
+          "Investor",
+          "Makléř/Zprostředkovatel"
+        ]
+      },
+      "description": "Vybrané role uživatele jako vizuální tagy"
+    },
+    "je_overeny": {
+      "type": "boolean",
+      "default": false,
+      "description": "Zda je uživatel ověřený partner"
+    },
+    "telefon": {
+      "type": "string",
+      "description": "Telefonní číslo"
+    },
+    "firma": {
+      "type": "string",
+      "description": "Název firmy"
+    },
+    "predstaveni": {
+      "type": "string",
+      "description": "Krátké představení nebo bio uživatele"
+    },
+    "referred_by_affiliate_code": {
+      "type": "string",
+      "description": "Referenční kód partnera, který tohoto uživatele přivedl"
+    }
+  },
+  "required": [
+    "user_id",
+    "user_email"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

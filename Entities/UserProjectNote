@@ -1,0 +1,49 @@
+{
+  "name": "UserProjectNote",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "ID projektu, ke kterému se poznámka vztahuje"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "ID uživatele, který poznámku vytvořil"
+    },
+    "note_content": {
+      "type": "string",
+      "description": "Text soukromé poznámky uživatele"
+    }
+  },
+  "required": [
+    "project_id",
+    "user_id",
+    "note_content"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by": "{{user.email}}"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "name": "Development_Project",
+  "type": "object",
+  "properties": {
+    "nazev_projektu": {
+      "type": "string"
+    },
+    "kraj": {
+      "type": "string",
+      "enum": [
+        "Hlavní město Praha",
+        "Středočeský kraj",
+        "Jihočeský kraj",
+        "Plzeňský kraj",
+        "Karlovarský kraj",
+        "Ústecký kraj",
+        "Liberecký kraj",
+        "Královéhradecký kraj",
+        "Pardubický kraj",
+        "Vysočina",
+        "Jihomoravský kraj",
+        "Olomoucký kraj",
+        "Zlínský kraj",
+        "Moravskoslezský kraj"
+      ],
+      "description": "Kraj, ve kterém se projekt nachází"
+    },
+    "lokalita": {
+      "type": "string",
+      "description": "Město nebo obecná lokalita projektu"
+    },
+    "adresa": {
+      "type": "string",
+      "description": "Přesná adresa projektu (nepovinné)"
+    },
+    "faze_projektu": {
+      "type": "string",
+      "enum": [
+        "Příprava",
+        "Plánování",
+        "Výstavba",
+        "Dokončeno",
+        "Prodej"
+      ]
+    },
+    "typ_projektu": {
+      "type": "string",
+      "enum": [
+        "Rezidenční",
+        "Komerční",
+        "Smíšený",
+        "Průmyslový"
+      ]
+    },
+    "popis": {
+      "type": "string"
+    },
+    "vizualizace": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dokumentace": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "vlastnik": {
+      "type": "string"
+    },
+    "planovane_dokonceni": {
+      "type": "string",
+      "format": "date",
+      "description": "Plánované datum dokončení projektu"
+    },
+    "typ_nabidky": {
+      "type": "string",
+      "enum": [
+        "Prodej",
+        "Hledám financování",
+        "Hledám subdodavatele",
+        "Realizovat projekt",
+        "Hledám vlastní zdroje"
+      ],
+      "description": "Jaký typ spolupráce se hledá"
+    },
+    "cena_projektu": {
+      "type": "number",
+      "description": "Cena projektu v případě prodeje"
+    },
+    "potrebna_castka": {
+      "type": "number",
+      "description": "Částka pro financování nebo vlastní zdroje"
+    },
+    "nabizene_zhodnoceni": {
+      "type": "number",
+      "description": "Nabízené zhodnocení v %"
+    },
+    "specifikace_potreby": {
+      "type": "string",
+      "description": "Textový popis pro subdodavatele nebo realizaci"
+    },
+    "typ_jednotek": {
+      "type": "string",
+      "enum": [
+        "Byty/BJ/Apartmány",
+        "Rodinné domy",
+        "Jiné"
+      ]
+    },
+    "pocet_jednotek": {
+      "type": "number"
+    },
+    "popis_jednotek": {
+      "type": "string",
+      "description": "Vlastní popis, pokud je typ jednotek 'Jiné'"
+    },
+    "developer_info": {
+      "type": "string",
+      "enum": [
+        "Není zveřejněno",
+        "Prozatím není",
+        "Zadavatel",
+        "Jiný (specifikovat)"
+      ]
+    },
+    "developer_custom_name": {
+      "type": "string",
+      "description": "Vlastní jméno developera, pokud je vybrána možnost 'Jiný'"
+    },
+    "stavebnik_info": {
+      "type": "string",
+      "enum": [
+        "Není zveřejněno",
+        "Prozatím není",
+        "Zadavatel",
+        "Jiný (specifikovat)"
+      ]
+    },
+    "stavebnik_custom_name": {
+      "type": "string",
+      "description": "Vlastní jméno stavebníka, pokud je vybrána možnost 'Jiný'"
+    },
+    "affiliate_activation_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending_review",
+        "activated"
+      ],
+      "default": "none",
+      "description": "Stav aktivace projektu pro affiliate provizi (manuálně nastaveno adminem)"
+    }
+  },
+  "required": [
+    "nazev_projektu",
+    "kraj",
+    "lokalita",
+    "faze_projektu"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

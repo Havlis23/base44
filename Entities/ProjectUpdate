@@ -1,0 +1,34 @@
+{
+  "name": "ProjectUpdate",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "ID projektu, ke kterému se aktualizace vztahuje"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Datum milníku"
+    },
+    "title": {
+      "type": "string",
+      "description": "Název/titulek milníku"
+    },
+    "description": {
+      "type": "string",
+      "description": "Popis aktualizace"
+    }
+  },
+  "required": [
+    "project_id",
+    "date",
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
